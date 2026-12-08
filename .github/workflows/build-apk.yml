@@ -1,3 +1,4 @@
+
 name: Build iOS 27 Hybrid APK
 
 on:
@@ -26,7 +27,7 @@ jobs:
       - name: Unzip Android project
         run: unzip -q ios27_hybrid_launcher_source.zip
 
-      -       - name: Build APK
+      - name: Build APK
         run: |
           cd ios27_hybrid_launcher
           gradle --no-daemon assembleDebug -Pkotlin.compiler.jvmTarget=17
