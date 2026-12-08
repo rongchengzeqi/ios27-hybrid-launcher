@@ -1,5 +1,5 @@
 
-name: Build iOS 27 Hybrid APK
+name: Build iOS 27 Hybrid APK V2
 
 on:
   workflow_dispatch:
@@ -24,13 +24,8 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Unzip Android project
-        run: unzip -q ios27_hybrid_launcher_source.zip
-
-      - name: Fix JVM targets and Kotlin source
-        run: |
-          sed -i '/android {/a\    compileOptions {\n        sourceCompatibility = JavaVersion.VERSION_17\n        targetCompatibility = JavaVersion.VERSION_17\n    }\n    kotlinOptions {\n        jvmTarget = "17"\n    }' ios27_hybrid_launcher/app/build.gradle.kts
-          sed -i 's/singleLine = true/setSingleLine(true)/' ios27_hybrid_launcher/app/src/main/java/com/example/ios27launcher/MainActivity.kt
+      - name: Unzip V2 project
+        run: unzip -q ios27_hybrid_launcher_source_v2.zip
 
       - name: Build APK
         run: |
@@ -40,5 +35,5 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: ios27-hybrid-debug-apk
+          name: ios27-hybrid-v2-apk
           path: ios27_hybrid_launcher/app/build/outputs/apk/debug/app-debug.apk
