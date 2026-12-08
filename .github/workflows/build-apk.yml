@@ -27,9 +27,9 @@ jobs:
       - name: Unzip Android project
         run: unzip -q ios27_hybrid_launcher_source.zip
 
-      - name: Fix JVM targets
+      - name: Fix Kotlin source
         run: |
-          sed -i '/android {/a\    compileOptions {\n        sourceCompatibility = JavaVersion.VERSION_17\n        targetCompatibility = JavaVersion.VERSION_17\n    }\n    kotlinOptions {\n        jvmTarget = "17"\n    }' ios27_hybrid_launcher/app/build.gradle.kts
+          sed -i 's/singleLine = true/singleLine = true/g' ios27_hybrid_launcher/app/src/main/java/com/example/ios27launcher/MainActivity.kt
 
       - name: Build APK
         run: |
